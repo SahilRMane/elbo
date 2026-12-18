@@ -66,6 +66,7 @@ LIBRARY_PATH = "${CONDA_PREFIX}/lib:${LIBRARY_PATH}"
 LD_LIBRARY_PATH = "${CONDA_PREFIX}/lib:${LD_LIBRARY_PATH}"
 PYTHONNOUSERSITE = "1"
 UV_HTTP_TIMEOUT = "600"
+CMAKE_GENERATOR = "Ninja"  # the environment ships ninja and the conda compilers, not make
 
 [tasks]
 build = "colcon build --symlink-install"

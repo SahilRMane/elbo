@@ -192,3 +192,12 @@ def test_gripper_lives_in_its_own_file():
     arm = (PACKAGE / "urdf" / "elbo_arm_macro.xacro").read_text()
     for name in ("jaw_", "pinion", "tool0", "gripper_frame_link", "camera"):
         assert name not in arm
+
+
+def test_pixi_selects_the_bundled_ninja():
+    # The environment ships ninja and the conda compilers but no make: without this, a machine with no system
+    # build tools fails at "unable to find a build program corresponding to Unix Makefiles".
+    import tomllib
+
+    manifest = tomllib.loads((PACKAGE.parents[1] / "pixi.toml").read_text())
+    assert manifest["activation"]["env"]["CMAKE_GENERATOR"] == "Ninja"
